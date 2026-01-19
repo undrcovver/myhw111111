@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <title>Gallery</title>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script type="text/babel">
+
+    const Photo1 = {
+        name: "Photo 1",
+        img: "/augh.jpeg",
+        description: "First photo"
+    };
+
+    const Photo2 = {
+        name: "Photo 2",
+        img: "/maxresdefault (2).jpg",
+        description: "Second photo"
+    };
+
+    const Photo3 = {
+        name: "Photo 3",
+        img: "/Призма_Львів_9-1024x588.jpg",
+        description: "Third photo"
+    };
+
+    const galleryStyle = {
+        display: "flex",
+        gap: "20px"
+    };
+
+    const cardStyle = {
+        border: "2px solid black",
+        padding: "10px",
+        width: "200px",
+        textAlign: "center"
+    };
+
+    const imgStyle = {
+        width: "180px",
+        height: "120px"
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById("app"));
+
+    root.render(
+        <div>
+            <h1>My Gallery</h1>
+
+            <div style={galleryStyle}>
+
+                <div style={cardStyle}>
+                    <img src={Photo1.img} style={imgStyle} />
+                    <p>{Photo1.name}</p>
+                    <p>{Photo1.description}</p>
+                </div>
+
+                <div style={cardStyle}>
+                    <img src={Photo2.img} style={imgStyle} />
+                    <p>{Photo2.name}</p>
+                    <p>{Photo2.description}</p>
+                </div>
+
+                <div style={cardStyle}>
+                    <img src={Photo3.img} style={imgStyle} />
+                    <p>{Photo3.name}</p>
+                    <p>{Photo3.description}</p>
+                </div>
+
+            </div>
+        </div>
+    );
+
+</script>
+
+</body>
+</html>
